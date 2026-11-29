@@ -129,4 +129,4 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 
 `assembleDebug` writes `app/build/outputs/apk/debug/app-debug.apk`.
 
-GitHub Actions on `main` runs the relay tests, the unit tests, and uploads both APKs as the artifact **`ai-hub-apk`**. It also tries a short emulator launch test. Live CLI logins and the live websites are not exercised in CI. There are no accounts there.
+GitHub Actions on `main` runs the relay tests, the unit tests, and uploads both APKs as the artifact **`ai-hub-apk`**. `LaunchSmokeTest` is in the repo for a device or emulator, but it is not part of CI: a GitHub-hosted emulator (API 30) exited before adb could see it. Live CLI logins and the live websites are not exercised in CI. There are no accounts there.
