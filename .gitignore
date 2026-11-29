@@ -1,0 +1,17 @@
+*.iml
+.gradle/
+local.properties
+/.idea/
+.DS_Store
+/build/
+**/build/
+/captures
+.externalNativeBuild
+.cxx
+*.apk
+*.ap_
+*.aab
+output-metadata.json
+.kotlin/
+relay/__pycache__/
+relay/*.pyc

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cleartext is off for the WebViews and the normal HTTP stack.
+  Android's network security config matches host names, not a CIDR, so it cannot
+  express the whole Tailscale range 100.64.0.0/10. This file allows cleartext
+  only for the relay machine named in the project brief. The relay client also
+  refuses cleartext unless the host is in 100.64.0.0/10 (or a hostname that
+  resolves into that range). https is allowed for any host.
+  To use a different Tailscale IP with the platform HTTP stack, add another
+  domain entry. The app's own relay client already accepts the whole range.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">100.80.50.31</domain>
+    </domain-config>
+</network-security-config>

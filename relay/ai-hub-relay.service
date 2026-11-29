@@ -1,0 +1,31 @@
+# User service. Install:
+#   mkdir -p ~/.config/systemd/user
+#   cp relay/ai-hub-relay.service ~/.config/systemd/user/ai-hub-relay.service
+#   # Edit the paths and PATH below, then:
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now ai-hub-relay.service
+#   loginctl enable-linger "$USER"
+#
+# The token stays in a file this unit reads. Do not put the token in this file.
+
+[Unit]
+Description=AI Hub CLI relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Tailscale address of this machine. Not 0.0.0.0.
+Environment=RELAY_BIND=100.80.50.31
+Environment=RELAY_PORT=8787
+Environment=RELAY_TOKEN_FILE=%h/.config/ai-hub/relay.token
+Environment=RELAY_TIMEOUT=180
+# CLIs are often installed outside the default service PATH.
+Environment=PATH=%h/.grok/bin:%h/.local/bin:%h/.npm-global/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 %h/ai-hub/relay/relay.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
